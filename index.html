@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto RA - T-Rex</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: sans-serif; }
+    model-viewer { width: 100vw; height: 100vh; background-color: #f4f4f4; }
+    #aviso {
+      position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.75); color: white; padding: 10px 18px;
+      border-radius: 20px; font-size: 14px; pointer-events: none; text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="aviso">Toca el modelo para empezar</div>
+
+  <model-viewer id="visor" src="plano canto.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1">
+  </model-viewer>
+
+  <script>
+    const visor = document.getElementById('visor');
+    const aviso = document.getElementById('aviso');
+    
+    const acciones = [
+      { id: 'Armature|TRex_Run', texto: '1. Corriendo' },
+      { id: 'Armature|TRex_Jump.001', texto: '2. Saltando' },
+      { id: 'Armature|TRex_Death', texto: '3. Fin' }
+    ];
+    
+    let turno = 0;
+
+    visor.addEventListener('click', () => {
+      const accionActual = acciones[turno];
+      visor.animationName = accionActual.id;
+      visor.play({ repetitions: 1 });
+      aviso.textContent = accionActual.texto;
+      turno = (turno + 1) % acciones.length;
+    });
+  </script>
+
+</body>
+</html>
